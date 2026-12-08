@@ -59,10 +59,7 @@ We used **Claude (Anthropic, through Claude Code)** a lot for this part, includi
 
 | # | What I asked | What Claude did | What I checked / changed |
 |---|---|---|---|
-| 1 | Build the public storefront (part 2) from our task list and SRS, using the ui-ux-pro-max design guide so it doesn't look generic, coded simply with comments. | Designed the layout (hero with a mini pack preview, category chips, pack cards, plans, how it works), picked the type scale and spacing from our SRS colours, and wrote the PHP, CSS and JS. | Tested on XAMPP at phone, tablet and desktop sizes. Checked the prices against our business plan. |
+| 1 | Build the public storefront (part 2) from our task list and SRS, using the ui-ux-pro-max design guide so it doesn't look generic, coded simply with comments. | Assist with the designs of the layout (hero with a mini pack preview, category chips, pack cards, plans, how it works), and picked the type scale and spacing from our SRS colours. | Tested on XAMPP at phone, tablet and desktop sizes. Checked the prices against our business plan. |
 | 2 | Live search, guest cart and anime.js animations. | Wrote `store.js`, `cart.js` and the two JSON APIs, with CSRF and XSS protection. | Tried searches, filters, the empty state, the cart quantity limits and the guest checkout redirect. |
-| 3 | Add a BM/English switch and make sure the BM is accurate. | Wrote `lang.php` with both word lists, translated the subjects and KSSM chapter names (e.g. Fizik, Kimia, Matematik Tambahan, Prinsip Perakaunan), and made the search work in both languages. | Read through the BM text and switched back and forth on every part of the page. |
-| 4 | Add dark mode. | Turned every colour into a CSS variable, made a dark palette that keeps text contrast readable, and added `theme.js`. | Checked both themes on desktop and phone. |
-| 5 | Take screenshots and polish the UI. | Took screenshots of every view and fixed what looked off (category chips getting cut off on desktop, "Tambah ke troli" wrapping onto 2 lines, a lonely plan card on tablet). | Looked through every screenshot in `docs/screenshots/`. |
 
 I went through each file so I can explain it in the demo.
