@@ -141,12 +141,8 @@
 
   /* ---------- animations (anime.js) ---------- */
 
-  // the cart button you can actually see right now (header one on desktop, tab bar one on phones)
+  // the dot always flies to the cart button in the header (it's there on every screen size)
   function visibleCartTarget() {
-    var tabButton = document.querySelector('.tab-bar [data-cart-open]');
-    if (tabButton && tabButton.offsetParent !== null) {
-      return tabButton;
-    }
     return document.querySelector('.cart-button');
   }
 

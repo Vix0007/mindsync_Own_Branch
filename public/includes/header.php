@@ -49,7 +49,7 @@ $langUrl = $base . 'public/lang.php?to=' . $otherLang . '&back=' . rawurlencode(
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="<?= e($base) ?>assets/css/style.css">
-  <link rel="icon" href="<?= e($base) ?>assets/img/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="<?= e($base) ?>assets/img/favicon.png" type="image/png">
 </head>
 <body>
   <!-- keyboard users can jump straight past the menu -->
@@ -58,21 +58,31 @@ $langUrl = $base . 'public/lang.php?to=' . $otherLang . '&back=' . rawurlencode(
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="<?= e($base) ?>index.php" aria-label="<?= e(t('home_aria')) ?>">
-        <?= logo_svg() ?>
-        <span class="brand-name">MindSync</span>
+        <?= brand_logo($base) ?>
       </a>
 
-      <nav class="main-nav" aria-label="<?= e(t('nav_main')) ?>">
-        <a href="<?= e($base) ?>index.php#packs"><?= e(t('nav_packs')) ?></a>
+      <!-- same links as UI-01 in our SRS. on phones this turns into the dropdown from the menu button -->
+      <nav class="main-nav" id="main-nav" aria-label="<?= e(t('nav_main')) ?>" data-menu>
         <a href="<?= e($base) ?>index.php#plans"><?= e(t('nav_plans')) ?></a>
         <a href="<?= e($base) ?>index.php#how"><?= e(t('nav_how')) ?></a>
+        <a href="<?= e($base) ?>index.php#packs"><?= e(t('nav_packs')) ?></a>
+        <a href="<?= e($base) ?>auth/register.php?role=institution"><?= e(t('nav_schools')) ?></a>
+        <?php if (is_logged_in()): ?>
+          <a class="menu-only" href="<?= e($base) ?>member/index.php"><?= e(t('my_account')) ?></a>
+        <?php else: ?>
+          <a class="menu-only" href="<?= e($base) ?>auth/login.php"><?= e(t('login')) ?></a>
+          <a class="menu-only" href="<?= e($base) ?>auth/register.php"><?= e(t('signup')) ?></a>
+        <?php endif; ?>
       </nav>
 
       <div class="header-actions">
-        <!-- BM / EN switch. lang="" tells screen readers which language the label is in -->
+        <!-- BM | EN switch like the SRS mockup, the current language is the bold one.
+             lang="" tells screen readers which language the label is in -->
         <a class="lang-switch" href="<?= e($langUrl) ?>" lang="<?= $otherLang ?>"
            aria-label="<?= e(t('lang_switch_aria')) ?>">
-          <?= icon('globe') ?><span><?= e(t('lang_switch')) ?></span>
+          <span class="<?= current_lang() === 'ms' ? 'is-current' : '' ?>">BM</span>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <span class="<?= current_lang() === 'en' ? 'is-current' : '' ?>">EN</span>
         </a>
 
         <!-- dark mode button, theme.js swaps the label + icon -->
@@ -85,13 +95,21 @@ $langUrl = $base . 'public/lang.php?to=' . $otherLang . '&back=' . rawurlencode(
           <a class="btn btn-ghost hide-mobile" href="<?= e($base) ?>member/index.php"><?= e(t('my_account')) ?></a>
         <?php else: ?>
           <a class="btn btn-ghost hide-mobile" href="<?= e($base) ?>auth/login.php"><?= e(t('login')) ?></a>
-          <a class="btn btn-secondary hide-mobile" href="<?= e($base) ?>auth/register.php"><?= e(t('signup')) ?></a>
         <?php endif; ?>
+        <!-- the blue Subscribe button from the SRS header, it puts the monthly plan in the cart -->
+        <button class="btn btn-primary hide-mobile" type="button" data-add-to-cart="99"><?= e(t('subscribe')) ?></button>
 
         <!-- cart button, the number badge gets updated by cart.js -->
         <button class="cart-button" type="button" data-cart-open aria-label="<?= e(t('cart_label_n', 0)) ?>">
           <?= icon('bag') ?>
           <span class="cart-badge" data-cart-count hidden>0</span>
+        </button>
+
+        <!-- phones + tablets only: the ☰ button opens the nav links -->
+        <button class="icon-button menu-button" type="button" data-menu-toggle
+                aria-controls="main-nav" aria-expanded="false" aria-label="<?= e(t('menu_open')) ?>"
+                data-label-open="<?= e(t('menu_open')) ?>" data-label-close="<?= e(t('menu_close')) ?>">
+          <?= icon('menu') ?>
         </button>
       </div>
     </div>

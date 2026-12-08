@@ -3,8 +3,11 @@
   MindSync - public storefront (landing page)
   owner: Vickson + Izzat (feature/public-ui)
 
+  layout follows UI-01 "Landing Page" in our SRS (section 4.1, figure 4.1.2):
+    hero -> how it works -> plans, plus the single pack catalogue under it (needed for the prototype)
+
   what a guest can do here:
-    - see what mindsync is (hero + plans)
+    - see what mindsync is (hero + how it works + plans)
     - browse single packs by category, with live search/filter (store.js + public/api/packs.php)
     - add packs or the monthly plan to the cart (cart.js + public/api/cart.php)
     - press checkout -> public/checkout.php sends guests to auth/register.php
@@ -29,7 +32,7 @@ $monthly = find_pack(MONTHLY_PLAN_ID);
   <section class="hero" id="top">
     <div class="container hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow"><?= e(t('eyebrow')) ?></p>
+        <p class="promo-chip"><?= icon('tag') ?> <?= e(t('promo')) ?></p>
         <h1><?= e(t('hero_title_1')) ?><br><span class="text-blue"><?= e(t('hero_title_2')) ?></span></h1>
         <p class="lead"><?= e(t('hero_lead')) ?></p>
 
@@ -40,47 +43,137 @@ $monthly = find_pack(MONTHLY_PLAN_ID);
           <a class="btn btn-secondary btn-lg" href="#packs"><?= e(t('hero_single')) ?></a>
         </div>
 
-        <p class="promo-badge"><?= e(t('promo')) ?></p>
-
         <ul class="hero-points">
-          <li><?= icon('truck') ?> <?= e(t('point_delivery')) ?></li>
-          <li><?= icon('pause') ?> <?= e(t('point_pause')) ?></li>
-          <li><?= icon('refresh') ?> <?= e(t('point_replace')) ?></li>
+          <li><?= icon('check') ?> <?= e(t('point_delivery')) ?></li>
+          <li><?= icon('check') ?> <?= e(t('point_pause')) ?></li>
+          <li><?= icon('check') ?> <?= e(t('point_replace')) ?></li>
         </ul>
       </div>
 
-      <!-- the picture on the right is just html/css: a mini version of one page from a pack -->
+      <!--
+        the picture on the right is just html/css (no image file):
+        a blue/violet panel with the printed pocket pack and a phone showing the same note,
+        like the hero in the SRS mockup
+      -->
       <div class="hero-visual" aria-hidden="true">
         <div class="pack-preview">
           <div class="pack-preview-head">
-            <span class="pack-code">PHY</span>
+            <img class="pack-preview-logo" src="assets/img/logo-icon.png" alt="" width="34" height="34">
             <div>
               <strong><?= e(t('preview_subject')) ?></strong>
-              <small><?= e(t('preview_chapter')) ?></small>
+              <small><?= e(t('preview_pack')) ?></small>
             </div>
           </div>
+          <p class="pack-preview-chapter"><?= e(t('preview_chapter')) ?></p>
           <div class="note-block note-key">
             <span class="note-label"><?= e(t('block_key')) ?></span>
             <?= e(t('preview_key')) ?>
           </div>
           <div class="note-block note-formula">
             <span class="note-label"><?= e(t('block_formula')) ?></span>
-            <span class="formula">P = F / A</span>
+            <span class="formula">Q = mcθ</span>
           </div>
           <div class="note-block note-mistake">
             <span class="note-label"><?= e(t('block_mistake')) ?></span>
             <?= e(t('preview_mistake')) ?>
           </div>
+        </div>
+
+        <!-- the phone: same chapter, opened in the browser -->
+        <div class="phone-mock">
+          <span class="phone-notch"></span>
+          <p class="phone-title"><?= e(t('preview_chapter')) ?></p>
+          <div class="note-block note-formula"><span class="formula">Q = mcθ</span></div>
           <div class="note-block note-check">
             <span class="note-label"><?= e(t('block_check')) ?></span>
             <?= e(t('preview_check')) ?>
           </div>
+          <span class="phone-line"></span>
+          <span class="phone-line short"></span>
         </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="phone-chip">
-          <?= icon('phone') ?>
-          <span><?= e(t('preview_app')) ?></span>
-        </div>
+  <!-- ============ HOW IT WORKS (right under the hero, same as the SRS) ============ -->
+  <section class="section section-tight" id="how" aria-labelledby="how-title">
+    <div class="container">
+      <h2 class="mini-title" id="how-title"><?= e(t('how_title')) ?></h2>
+      <ol class="steps">
+        <li>
+          <span class="step-icon"><?= icon('card') ?></span>
+          <div>
+            <h3><?= e(t('step1_title')) ?></h3>
+            <p><?= e(t('step1_text')) ?></p>
+          </div>
+        </li>
+        <li>
+          <span class="step-icon"><?= icon('book') ?></span>
+          <div>
+            <h3><?= e(t('step2_title')) ?></h3>
+            <p><?= e(t('step2_text')) ?></p>
+          </div>
+        </li>
+        <li>
+          <span class="step-icon"><?= icon('package') ?></span>
+          <div>
+            <h3><?= e(t('step3_title')) ?></h3>
+            <p><?= e(t('step3_text')) ?></p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ PLANS ============ -->
+  <section class="section section-tint" id="plans" aria-labelledby="plans-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="plans-title"><?= e(t('plans_title')) ?></h2>
+        <p><?= e(t('plans_sub')) ?></p>
+      </div>
+
+      <div class="plan-grid">
+        <article class="plan-card plan-featured">
+          <div class="plan-head">
+            <h3><?= e(t('plan_monthly')) ?></h3>
+            <span class="plan-tag"><?= e(t('most_popular')) ?></span>
+          </div>
+          <p class="plan-price"><strong>RM<?= e(number_format($monthly['price'])) ?></strong> <?= e(t('per_month')) ?></p>
+          <p class="plan-note"><?= e(t('plan_monthly_note')) ?></p>
+          <ul class="tick-list">
+            <li><?= icon('check') ?> <?= e(t('monthly_tick_1')) ?></li>
+            <li><?= icon('check') ?> <?= e(t('monthly_tick_2')) ?></li>
+            <li><?= icon('check') ?> <?= e(t('monthly_tick_3')) ?></li>
+            <li><?= icon('check') ?> <?= e(t('monthly_tick_4')) ?></li>
+          </ul>
+          <button class="btn btn-primary btn-block" type="button" data-add-to-cart="<?= (int) $monthly['id'] ?>"><?= e(t('subscribe')) ?></button>
+        </article>
+
+        <article class="plan-card">
+          <div class="plan-head"><h3><?= e(t('plan_single')) ?></h3></div>
+          <p class="plan-price"><strong>RM14.90</strong> <?= e(t('per_pack')) ?></p>
+          <p class="plan-note"><?= e(t('plan_single_note')) ?></p>
+          <ul class="tick-list">
+            <li><?= icon('check') ?> <?= e(t('single_tick_1')) ?></li>
+            <li><?= icon('check') ?> <?= e(t('single_tick_2')) ?></li>
+            <li><?= icon('check') ?> <?= e(t('single_tick_3')) ?></li>
+          </ul>
+          <a class="btn btn-secondary btn-block" href="#packs"><?= e(t('buy_pack')) ?></a>
+        </article>
+
+        <article class="plan-card">
+          <div class="plan-head"><h3><?= e(t('plan_school')) ?></h3></div>
+          <p class="plan-price"><strong>RM22</strong> <?= e(t('per_student')) ?></p>
+          <p class="plan-note"><?= e(t('plan_school_note')) ?></p>
+          <ul class="tick-list">
+            <li><?= icon('check') ?> <?= e(t('school_tick_1')) ?></li>
+            <li><?= icon('check') ?> <?= e(t('school_tick_2')) ?></li>
+            <li><?= icon('check') ?> <?= e(t('school_tick_3')) ?></li>
+            <li><?= icon('check') ?> <?= e(t('school_tick_4')) ?></li>
+          </ul>
+          <a class="btn btn-secondary btn-block" href="auth/register.php?role=institution"><?= e(t('register_school')) ?></a>
+        </article>
       </div>
     </div>
   </section>
@@ -132,82 +225,6 @@ $monthly = find_pack(MONTHLY_PLAN_ID);
       <noscript>
         <p class="empty-state"><?= e(t('noscript')) ?></p>
       </noscript>
-    </div>
-  </section>
-
-  <!-- ============ PLANS ============ -->
-  <section class="section section-tint" id="plans" aria-labelledby="plans-title">
-    <div class="container">
-      <div class="section-head">
-        <h2 id="plans-title"><?= e(t('plans_title')) ?></h2>
-        <p><?= e(t('plans_sub')) ?></p>
-      </div>
-
-      <div class="plan-grid">
-        <article class="plan-card plan-featured">
-          <p class="plan-tag"><?= e(t('most_popular')) ?></p>
-          <h3><?= e(t('plan_monthly')) ?></h3>
-          <p class="plan-price"><strong>RM<?= e(number_format($monthly['price'])) ?></strong> <?= e(t('per_month')) ?></p>
-          <p class="plan-note"><?= e(t('plan_monthly_note')) ?></p>
-          <ul class="tick-list">
-            <li><?= icon('check') ?> <?= e(t('monthly_tick_1')) ?></li>
-            <li><?= icon('check') ?> <?= e(t('monthly_tick_2')) ?></li>
-            <li><?= icon('check') ?> <?= e(t('monthly_tick_3')) ?></li>
-            <li><?= icon('check') ?> <?= e(t('monthly_tick_4')) ?></li>
-          </ul>
-          <button class="btn btn-primary btn-block" type="button" data-add-to-cart="<?= (int) $monthly['id'] ?>"><?= e(t('subscribe')) ?></button>
-        </article>
-
-        <article class="plan-card">
-          <h3><?= e(t('plan_single')) ?></h3>
-          <p class="plan-price"><strong>RM14.90</strong> <?= e(t('per_pack')) ?></p>
-          <p class="plan-note"><?= e(t('plan_single_note')) ?></p>
-          <ul class="tick-list">
-            <li><?= icon('check') ?> <?= e(t('single_tick_1')) ?></li>
-            <li><?= icon('check') ?> <?= e(t('single_tick_2')) ?></li>
-            <li><?= icon('check') ?> <?= e(t('single_tick_3')) ?></li>
-          </ul>
-          <a class="btn btn-secondary btn-block" href="#packs"><?= e(t('browse_packs')) ?></a>
-        </article>
-
-        <article class="plan-card">
-          <h3><?= e(t('plan_school')) ?></h3>
-          <p class="plan-price"><strong>RM22</strong> <?= e(t('per_student')) ?></p>
-          <p class="plan-note"><?= e(t('plan_school_note')) ?></p>
-          <ul class="tick-list">
-            <li><?= icon('check') ?> <?= e(t('school_tick_1')) ?></li>
-            <li><?= icon('check') ?> <?= e(t('school_tick_2')) ?></li>
-            <li><?= icon('check') ?> <?= e(t('school_tick_3')) ?></li>
-          </ul>
-          <a class="btn btn-secondary btn-block" href="auth/register.php?role=institution"><?= e(t('register_school')) ?></a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ HOW IT WORKS ============ -->
-  <section class="section" id="how" aria-labelledby="how-title">
-    <div class="container">
-      <div class="section-head">
-        <h2 id="how-title"><?= e(t('how_title')) ?></h2>
-      </div>
-      <ol class="steps">
-        <li>
-          <span class="step-icon"><?= icon('layers') ?></span>
-          <h3><?= e(t('step1_title')) ?></h3>
-          <p><?= e(t('step1_text')) ?></p>
-        </li>
-        <li>
-          <span class="step-icon"><?= icon('truck') ?></span>
-          <h3><?= e(t('step2_title')) ?></h3>
-          <p><?= e(t('step2_text')) ?></p>
-        </li>
-        <li>
-          <span class="step-icon"><?= icon('phone') ?></span>
-          <h3><?= e(t('step3_title')) ?></h3>
-          <p><?= e(t('step3_text')) ?></p>
-        </li>
-      </ol>
     </div>
   </section>
 

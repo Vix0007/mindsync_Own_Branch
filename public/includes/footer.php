@@ -9,9 +9,8 @@ $base = $base ?? '';
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <a class="brand" href="<?= e($base) ?>index.php" aria-label="<?= e(t('home_aria')) ?>">
-          <?= logo_svg() ?>
-          <span class="brand-name">MindSync</span>
+        <a class="brand brand-footer" href="<?= e($base) ?>index.php" aria-label="<?= e(t('home_aria')) ?>">
+          <?= brand_logo($base) ?>
         </a>
         <p><strong><?= e(t('footer_tagline')) ?></strong><br><?= e(t('footer_about')) ?></p>
       </div>
@@ -27,20 +26,14 @@ $base = $base ?? '';
     </div>
   </footer>
 
-  <!-- phones only: tab bar at the bottom so the thumb can reach everything -->
-  <nav class="tab-bar" aria-label="<?= e(t('tab_nav')) ?>">
-    <a href="<?= e($base) ?>index.php#top"><?= icon('home') ?><span><?= e(t('tab_home')) ?></span></a>
-    <a href="<?= e($base) ?>index.php#packs"><?= icon('layers') ?><span><?= e(t('tab_packs')) ?></span></a>
-    <button type="button" data-cart-open>
-      <?= icon('bag') ?><span><?= e(t('tab_cart')) ?></span>
-      <span class="cart-badge" data-cart-count hidden>0</span>
-    </button>
-    <?php if (is_logged_in()): ?>
-      <a href="<?= e($base) ?>member/index.php"><?= icon('user') ?><span><?= e(t('tab_account')) ?></span></a>
-    <?php else: ?>
-      <a href="<?= e($base) ?>auth/login.php"><?= icon('user') ?><span><?= e(t('login')) ?></span></a>
-    <?php endif; ?>
-  </nav>
+  <!-- phones + tablets only: the sticky "RM29 / month  [Subscribe]" bar at the bottom, same as the SRS mobile mockup -->
+  <div class="sticky-cta">
+    <div>
+      <strong><?= e(t('sticky_price')) ?></strong>
+      <small><?= e(t('sticky_note')) ?></small>
+    </div>
+    <button class="btn btn-primary" type="button" data-add-to-cart="99"><?= e(t('subscribe')) ?></button>
+  </div>
 
   <!-- the cart drawer. hidden until you press a cart button -->
   <div class="drawer-overlay" data-cart-overlay hidden></div>

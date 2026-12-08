@@ -1,5 +1,5 @@
 /*
-  theme.js: the dark mode button.
+  theme.js: the dark mode button + the menu button on phones.
   owner: Vickson + Izzat (feature/public-ui)
 
   the first choice is already made by the small script in header.php (so theres no white flash).
@@ -41,4 +41,34 @@
   });
 
   updateLabel();
+})();
+
+// phones + tablets: the menu button shows/hides the nav links under the header
+(function () {
+  'use strict';
+
+  var menuButton = document.querySelector('[data-menu-toggle]');
+  var menu = document.querySelector('[data-menu]');
+  if (!menuButton || !menu) return;
+
+  function setOpen(open) {
+    menu.classList.toggle('is-open', open);
+    menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuButton.setAttribute('aria-label', menuButton.getAttribute(open ? 'data-label-close' : 'data-label-open'));
+  }
+
+  menuButton.addEventListener('click', function () {
+    setOpen(!menu.classList.contains('is-open'));
+  });
+
+  // close it after picking a link, or pressing Esc
+  menu.addEventListener('click', function (event) {
+    if (event.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && menu.classList.contains('is-open')) {
+      setOpen(false);
+      menuButton.focus();
+    }
+  });
 })();
