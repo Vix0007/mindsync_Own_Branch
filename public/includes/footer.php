@@ -9,64 +9,68 @@ $base = $base ?? '';
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <a class="brand" href="<?= e($base) ?>index.php">
+        <a class="brand" href="<?= e($base) ?>index.php" aria-label="<?= e(t('home_aria')) ?>">
           <?= logo_svg() ?>
           <span class="brand-name">MindSync</span>
         </a>
-        <p>Short notes. Big marks.<br>SPM revision packs for Form 4 and 5, from Kuching, Sarawak.</p>
+        <p><strong><?= e(t('footer_tagline')) ?></strong><br><?= e(t('footer_about')) ?></p>
       </div>
-      <nav class="footer-links" aria-label="Footer">
-        <a href="<?= e($base) ?>index.php#packs">Single packs</a>
-        <a href="<?= e($base) ?>index.php#plans">Plans and pricing</a>
-        <a href="<?= e($base) ?>auth/register.php?role=institution">For schools</a>
-        <a href="<?= e($base) ?>auth/login.php">Log in</a>
+      <nav class="footer-links" aria-label="<?= e(t('footer_nav')) ?>">
+        <a href="<?= e($base) ?>index.php#packs"><?= e(t('link_single')) ?></a>
+        <a href="<?= e($base) ?>index.php#plans"><?= e(t('link_plans')) ?></a>
+        <a href="<?= e($base) ?>auth/register.php?role=institution"><?= e(t('link_schools')) ?></a>
+        <a href="<?= e($base) ?>auth/login.php"><?= e(t('login')) ?></a>
       </nav>
     </div>
     <div class="container footer-bottom">
-      <small>&copy; <?= date('Y') ?> MindSync Sdn. Bhd. (registration pending). TMF3973 prototype, group G05.</small>
+      <small>&copy; <?= date('Y') ?> <?= e(t('footer_copy')) ?></small>
     </div>
   </footer>
 
   <!-- phones only: tab bar at the bottom so the thumb can reach everything -->
-  <nav class="tab-bar" aria-label="Quick">
-    <a href="<?= e($base) ?>index.php#top"><?= icon('home') ?><span>Home</span></a>
-    <a href="<?= e($base) ?>index.php#packs"><?= icon('layers') ?><span>Packs</span></a>
+  <nav class="tab-bar" aria-label="<?= e(t('tab_nav')) ?>">
+    <a href="<?= e($base) ?>index.php#top"><?= icon('home') ?><span><?= e(t('tab_home')) ?></span></a>
+    <a href="<?= e($base) ?>index.php#packs"><?= icon('layers') ?><span><?= e(t('tab_packs')) ?></span></a>
     <button type="button" data-cart-open>
-      <?= icon('bag') ?><span>Cart</span>
+      <?= icon('bag') ?><span><?= e(t('tab_cart')) ?></span>
       <span class="cart-badge" data-cart-count hidden>0</span>
     </button>
-    <a href="<?= e($base) ?><?= is_logged_in() ? 'member/index.php' : 'auth/login.php' ?>"><?= icon('user') ?><span><?= is_logged_in() ? 'Account' : 'Log in' ?></span></a>
+    <?php if (is_logged_in()): ?>
+      <a href="<?= e($base) ?>member/index.php"><?= icon('user') ?><span><?= e(t('tab_account')) ?></span></a>
+    <?php else: ?>
+      <a href="<?= e($base) ?>auth/login.php"><?= icon('user') ?><span><?= e(t('login')) ?></span></a>
+    <?php endif; ?>
   </nav>
 
   <!-- the cart drawer. hidden until you press a cart button -->
   <div class="drawer-overlay" data-cart-overlay hidden></div>
   <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
     <div class="drawer-head">
-      <h2 id="cart-title">Your cart</h2>
-      <button class="icon-button" type="button" data-cart-close aria-label="Close cart"><?= icon('x') ?></button>
+      <h2 id="cart-title"><?= e(t('cart_title')) ?></h2>
+      <button class="icon-button" type="button" data-cart-close aria-label="<?= e(t('cart_close')) ?>"><?= icon('x') ?></button>
     </div>
 
     <div class="drawer-body">
       <ul class="cart-list" data-cart-list></ul>
 
       <div class="cart-empty" data-cart-empty>
-        <?= icon('bag', 'icon icon-lg') ?>
-        <p>Your cart is empty.</p>
-        <a class="btn btn-secondary" href="<?= e($base) ?>index.php#packs" data-cart-close>Browse packs</a>
+        <span class="empty-icon"><?= icon('bag', 'icon icon-lg') ?></span>
+        <p><?= e(t('cart_empty')) ?></p>
+        <a class="btn btn-secondary" href="<?= e($base) ?>index.php#packs" data-cart-close><?= e(t('browse_packs')) ?></a>
       </div>
     </div>
 
     <div class="drawer-foot" data-cart-foot hidden>
       <p class="shipping-note" data-shipping-note></p>
       <div class="cart-total">
-        <span>Subtotal</span>
+        <span><?= e(t('subtotal')) ?></span>
         <strong data-cart-subtotal>RM0.00</strong>
       </div>
       <a class="btn btn-primary btn-block" href="<?= e($base) ?>public/checkout.php">
-        Checkout <?= icon('arrow') ?>
+        <?= e(t('checkout')) ?> <?= icon('arrow') ?>
       </a>
       <?php if (!is_logged_in()): ?>
-        <p class="fine-print">You'll create a free account first. Your cart is saved.</p>
+        <p class="fine-print"><?= e(t('cart_fine')) ?></p>
       <?php endif; ?>
     </div>
   </aside>
@@ -77,9 +81,12 @@ $base = $base ?? '';
   <!-- anime.js does the animations (cart fly, badge bump, cards fading in) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
   <script>
-    // tells the js files where the project root is, so fetch() urls work from any page
+    // tells the js files where the project root is (so fetch() urls work from any page)
+    // and gives them the text in the current language (english or BM)
     window.MINDSYNC_BASE = <?= json_encode($base) ?>;
+    window.MINDSYNC_T = <?= json_encode(js_strings(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?>;
   </script>
+  <script src="<?= e($base) ?>assets/js/theme.js"></script>
   <script src="<?= e($base) ?>assets/js/cart.js"></script>
   <?php if (!empty($loadStoreJs)): ?>
     <script src="<?= e($base) ?>assets/js/store.js"></script>

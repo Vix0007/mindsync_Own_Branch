@@ -15,6 +15,7 @@
 
   var base = window.MINDSYNC_BASE || '';
   var CART_API = base + 'public/api/cart.php';
+  var T = window.MINDSYNC_T || {}; // text in the current language, from lang.php
   var csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
   // only animate if anime.js loaded AND the user hasnt asked their device for less motion
@@ -40,6 +41,11 @@
     return 'RM' + Number(amount).toFixed(2);
   }
 
+  // fill in %s / %d in a translated sentence, eg fill('Added %s', 'Physics Form 4')
+  function fill(text, value) {
+    return String(text).replace(/%[sd]/, value);
+  }
+
   // turn < > & " ' into safe text before putting anything inside innerHTML (stops XSS)
   function escapeHtml(text) {
     return String(text)
@@ -63,7 +69,7 @@
     return fetch(CART_API, options).then(function (res) {
       return res.json().then(function (data) {
         if (!res.ok) {
-          throw new Error(data.error || 'Something went wrong. Please try again.');
+          throw new Error(data.error || T.generic_error);
         }
         return data;
       });
@@ -79,7 +85,7 @@
       badge.hidden = cart.count === 0;
     });
     document.querySelectorAll('.cart-button').forEach(function (btn) {
-      btn.setAttribute('aria-label', 'Open cart, ' + cart.count + (cart.count === 1 ? ' item' : ' items'));
+      btn.setAttribute('aria-label', cart.count === 1 ? T.cart_label_one : fill(T.cart_label_n, cart.count));
     });
 
     var isEmpty = cart.items.length === 0;
@@ -94,18 +100,18 @@
           '<span class="pack-cover cat-' + escapeHtml(item.category) + '" aria-hidden="true">' + escapeHtml(item.code) + '</span>' +
           '<div>' +
             '<div class="cart-item-title">' + escapeHtml(item.title) + '</div>' +
-            '<div class="cart-item-price">' + money(item.price) + (isPlan ? ' / month' : ' each') + '</div>' +
+            '<div class="cart-item-price">' + money(item.price) + ' ' + escapeHtml(isPlan ? T.per_month : T.each) + '</div>' +
             (isPlan
               ? ''
               : '<div class="qty">' +
-                  '<button type="button" data-qty-change="-1" data-id="' + item.id + '" aria-label="One less ' + escapeHtml(item.title) + '">' + svgMinus() + '</button>' +
+                  '<button type="button" data-qty-change="-1" data-id="' + item.id + '" aria-label="' + escapeHtml(fill(T.one_less, item.title)) + '">' + svgMinus() + '</button>' +
                   '<span aria-live="polite">' + item.qty + '</span>' +
-                  '<button type="button" data-qty-change="1" data-id="' + item.id + '" aria-label="One more ' + escapeHtml(item.title) + '">' + svgPlus() + '</button>' +
+                  '<button type="button" data-qty-change="1" data-id="' + item.id + '" aria-label="' + escapeHtml(fill(T.one_more, item.title)) + '">' + svgPlus() + '</button>' +
                 '</div>') +
           '</div>' +
           '<div>' +
             '<div class="cart-line-total">' + money(item.lineTotal) + '</div>' +
-            '<button type="button" class="remove-link" data-remove="' + item.id + '">Remove</button>' +
+            '<button type="button" class="remove-link" data-remove="' + item.id + '">' + escapeHtml(T.remove) + '</button>' +
           '</div>' +
         '</li>'
       );
@@ -116,12 +122,12 @@
     // shipping message, rules from the business plan
     shippingNote.classList.toggle('is-free', cart.freeShipping);
     if (cart.packCount === 0) {
-      shippingNote.textContent = 'Delivery is included with the monthly plan.';
+      shippingNote.textContent = T.ship_plan;
       shippingNote.classList.add('is-free');
     } else if (cart.freeShipping) {
-      shippingNote.textContent = 'You get free shipping on your packs.';
+      shippingNote.textContent = T.ship_free;
     } else {
-      shippingNote.textContent = 'Add 1 more pack for free shipping. Shipping is worked out at checkout.';
+      shippingNote.textContent = T.ship_more;
     }
   }
 
@@ -249,7 +255,7 @@
     callCartApi({ action: 'add', id: packId, qty: 1 })
       .then(function (cart) {
         renderCart(cart);
-        showToast('Added ' + cart.added);
+        showToast(fill(T.added, cart.added));
         return flyToCart(button);
       })
       .then(bumpBadges)

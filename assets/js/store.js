@@ -15,6 +15,8 @@
   var base = window.MINDSYNC_BASE || '';
   var PACKS_API = base + 'public/api/packs.php';
 
+  var T = window.MINDSYNC_T || {}; // text in the current language, from lang.php
+
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var canAnimate = typeof window.anime === 'function' && !reduceMotion;
 
@@ -54,6 +56,12 @@
   }
 
   // "redox equilibrium, polymer" -> "Redox equilibrium, polymer"
+  // fill in %s / %d in a translated sentence, eg fill('Showing %d packs', 5)
+  function fill(text, value) {
+    return String(text).replace(/%[sd]/, value);
+  }
+
+  // first letter big
   function capitalise(text) {
     return text.charAt(0).toUpperCase() + text.slice(1);
   }
@@ -75,14 +83,14 @@
           '<span class="pack-cover cat-' + escapeHtml(pack.category) + '" aria-hidden="true">' + escapeHtml(pack.code) + '</span>' +
           '<div>' +
             '<h3>' + highlight(pack.title, query) + '</h3>' +
-            '<p class="pack-meta">' + escapeHtml(pack.categoryLabel) + ' &middot; Form ' + Number(pack.form) + '</p>' +
+            '<p class="pack-meta">' + escapeHtml(pack.categoryLabel) + ' &middot; ' + escapeHtml(fill(T.form_n, Number(pack.form))) + '</p>' +
           '</div>' +
         '</div>' +
         '<p class="pack-topics">' + highlight(capitalise(pack.topics), query) + '</p>' +
         '<div class="pack-bottom">' +
           '<span class="pack-price">' + money(pack.price) + '</span>' +
           '<button class="btn btn-primary" type="button" data-add-to-cart="' + Number(pack.id) + '" ' +
-            'aria-label="Add ' + escapeHtml(pack.title) + ' to cart">Add to cart</button>' +
+            'aria-label="' + escapeHtml(fill(T.add_aria, pack.title)) + '">' + escapeHtml(T.add_to_cart) + '</button>' +
         '</div>' +
       '</article>'
     );
@@ -104,7 +112,7 @@
     }).join('');
 
     emptyState.hidden = packs.length > 0;
-    countText.textContent = packs.length === 1 ? 'Showing 1 pack' : 'Showing ' + packs.length + ' packs';
+    countText.textContent = packs.length === 1 ? T.showing_one : fill(T.showing_n, packs.length);
 
     // cards fade up one after another (stagger)
     if (canAnimate && packs.length > 0) {
@@ -145,7 +153,7 @@
         if (err.name === 'AbortError') return; // we cancelled it ourselves, thats fine
         clearTimeout(skeletonTimer);
         grid.innerHTML = '';
-        countText.textContent = 'Could not load packs. Check your connection and try again.';
+        countText.textContent = T.load_failed;
       });
   }
 

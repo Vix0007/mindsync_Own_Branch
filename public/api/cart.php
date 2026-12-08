@@ -48,7 +48,7 @@ function cart_summary()
         $line = $pack['price'] * $qty;
         $items[] = [
             'id'        => $pack['id'],
-            'title'     => $pack['title'],
+            'title'     => pack_text($pack, 'title'),
             'code'      => $pack['code'],
             'category'  => $pack['category'],
             'type'      => $pack['type'],
@@ -84,12 +84,12 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 // csrf check, hash_equals compares safely
 $token = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
 if (!hash_equals($_SESSION['csrf_token'], $token)) {
-    reply(['error' => 'Your session expired. Refresh the page and try again.'], 403);
+    reply(['error' => t('err_session')], 403);
 }
 
 $body = json_decode(file_get_contents('php://input'), true);
 if (!is_array($body)) {
-    reply(['error' => 'Bad request'], 400);
+    reply(['error' => t('err_bad_request')], 400);
 }
 
 $action = $body['action'] ?? '';
@@ -103,7 +103,7 @@ if ($action === 'clear') {
 
 $pack = find_pack($id);
 if ($pack === null) {
-    reply(['error' => 'That pack does not exist.'], 404);
+    reply(['error' => t('err_no_pack')], 404);
 }
 
 // the monthly plan only makes sense once per cart
@@ -121,9 +121,9 @@ if ($action === 'add') {
 } elseif ($action === 'remove') {
     unset($_SESSION['cart'][$id]);
 } else {
-    reply(['error' => 'Unknown action'], 400);
+    reply(['error' => t('err_bad_request')], 400);
 }
 
 $summary = cart_summary();
-$summary['added'] = $pack['title']; // so the page can say "Added Physics Form 4"
+$summary['added'] = pack_text($pack, 'title'); // so the page can say "Added Physics Form 4"
 reply($summary);

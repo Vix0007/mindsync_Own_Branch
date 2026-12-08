@@ -4,25 +4,44 @@
 
   before including this, a page can set:
     $base      = path back to the project root, eg '' for index.php, '../' for a page inside a folder
-    $pageTitle = text for the browser tab
+    $pageTitle = text for the browser tab (default comes from lang.php)
 */
 
 require_once __DIR__ . '/bootstrap.php';
 require_once __DIR__ . '/icons.php';
 
 $base = $base ?? '';
-$pageTitle = $pageTitle ?? 'MindSync | Short notes. Big marks.';
+$pageTitle = $pageTitle ?? t('page_title');
+
+// the language button sends you to the other language, then back to this same page
+$otherLang = current_lang() === 'en' ? 'ms' : 'en';
+$langUrl = $base . 'public/lang.php?to=' . $otherLang . '&back=' . rawurlencode($_SERVER['REQUEST_URI'] ?? '/');
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<?= current_lang() === 'ms' ? 'ms' : 'en' ?>">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Pocket-sized SPM revision packs for Form 4 and 5, printed and on your phone. KSSM notes checked by teachers and top scorers.">
+  <meta name="description" content="<?= e(t('meta_description')) ?>">
   <!-- the cart api checks this token on every add/remove -->
   <meta name="csrf-token" content="<?= e($_SESSION['csrf_token']) ?>">
   <meta name="theme-color" content="#2D6FE3">
   <title><?= e($pageTitle) ?></title>
+
+  <!--
+    dark mode: this tiny script runs BEFORE the css loads, so the page doesnt flash white first.
+    it uses the choice saved last time, or the phone/pc setting if theres no saved choice.
+  -->
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('mindsync-theme'); } catch (err) {}
+      if (theme !== 'dark' && theme !== 'light') {
+        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
 
   <!-- fonts: Rubik for headings (a bit rounder and friendlier), Inter for reading -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,31 +53,43 @@ $pageTitle = $pageTitle ?? 'MindSync | Short notes. Big marks.';
 </head>
 <body>
   <!-- keyboard users can jump straight past the menu -->
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main"><?= e(t('skip')) ?></a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="<?= e($base) ?>index.php" aria-label="MindSync home">
+      <a class="brand" href="<?= e($base) ?>index.php" aria-label="<?= e(t('home_aria')) ?>">
         <?= logo_svg() ?>
         <span class="brand-name">MindSync</span>
       </a>
 
-      <nav class="main-nav" aria-label="Main">
-        <a href="<?= e($base) ?>index.php#packs">Packs</a>
-        <a href="<?= e($base) ?>index.php#plans">Plans</a>
-        <a href="<?= e($base) ?>index.php#how">How it works</a>
+      <nav class="main-nav" aria-label="<?= e(t('nav_main')) ?>">
+        <a href="<?= e($base) ?>index.php#packs"><?= e(t('nav_packs')) ?></a>
+        <a href="<?= e($base) ?>index.php#plans"><?= e(t('nav_plans')) ?></a>
+        <a href="<?= e($base) ?>index.php#how"><?= e(t('nav_how')) ?></a>
       </nav>
 
       <div class="header-actions">
+        <!-- BM / EN switch. lang="" tells screen readers which language the label is in -->
+        <a class="lang-switch" href="<?= e($langUrl) ?>" lang="<?= $otherLang ?>"
+           aria-label="<?= e(t('lang_switch_aria')) ?>">
+          <?= icon('globe') ?><span><?= e(t('lang_switch')) ?></span>
+        </a>
+
+        <!-- dark mode button, theme.js swaps the label + icon -->
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="<?= e(t('theme_to_dark')) ?>">
+          <?= icon('moon', 'icon icon-moon') ?>
+          <?= icon('sun', 'icon icon-sun') ?>
+        </button>
+
         <?php if (is_logged_in()): ?>
-          <a class="btn btn-ghost hide-mobile" href="<?= e($base) ?>member/index.php">My account</a>
+          <a class="btn btn-ghost hide-mobile" href="<?= e($base) ?>member/index.php"><?= e(t('my_account')) ?></a>
         <?php else: ?>
-          <a class="btn btn-ghost hide-mobile" href="<?= e($base) ?>auth/login.php">Log in</a>
-          <a class="btn btn-secondary hide-mobile" href="<?= e($base) ?>auth/register.php">Sign up</a>
+          <a class="btn btn-ghost hide-mobile" href="<?= e($base) ?>auth/login.php"><?= e(t('login')) ?></a>
+          <a class="btn btn-secondary hide-mobile" href="<?= e($base) ?>auth/register.php"><?= e(t('signup')) ?></a>
         <?php endif; ?>
 
         <!-- cart button, the number badge gets updated by cart.js -->
-        <button class="cart-button" type="button" data-cart-open aria-label="Open cart, 0 items">
+        <button class="cart-button" type="button" data-cart-open aria-label="<?= e(t('cart_label_n', 0)) ?>">
           <?= icon('bag') ?>
           <span class="cart-badge" data-cart-count hidden>0</span>
         </button>
