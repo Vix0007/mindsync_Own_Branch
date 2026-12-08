@@ -3,7 +3,7 @@
   owner: Vickson + Izzat (feature/public-ui)
 
   colours + sizes come from our SRS (section 4.1.1):
-    sync blue #2D6FE3 for main buttons, violet #877EEF for promo stuff,
+    sync blue #2D6FE3 for main buttons (no purple anywhere, we decided against it),
     teal #0F7383 for success, text #1D1C1E, errors #C62828,
     mobile 320-599px / tablet 600-1023px / desktop 1024px+
 
@@ -20,9 +20,9 @@
   --blue-dark: #1F56B8;      /* hover state for blue buttons */
   --blue-text: #2559C4;      /* blue used for TEXT, a bit darker so it passes 4.5:1 contrast */
   --blue-soft: #EAF1FD;      /* light blue backgrounds */
-  --violet: #877EEF;
-  --violet-ink: #4B3FC4;     /* darker violet so text on light violet still passes contrast */
-  --violet-soft: #EFEDFE;
+  --amber: #C77700;          /* formula blocks */
+  --amber-ink: #8A4B00;      /* darker amber for text, passes 4.5:1 on the light amber */
+  --amber-soft: #FFF4E0;
   --teal: #0F7383;
   --teal-text: #0F7383;
   --teal-soft: #E3F3F5;
@@ -52,7 +52,7 @@
   /* one colour per subject category, used for the little cover block on each card */
   --cat-sciences: #0F7383;
   --cat-mathematics: #2D6FE3;
-  --cat-languages: #5A4FD1;
+  --cat-languages: #2E7D32;
   --cat-humanities: #A14C0B;
   --cat-commerce: #B0245C;
 
@@ -76,8 +76,8 @@
   --blue-dark: #4A84EC;
   --blue-text: #8DB2F8;
   --blue-soft: #1A2741;
-  --violet-ink: #BDB6FF;
-  --violet-soft: #25223F;
+  --amber-ink: #FFC266;
+  --amber-soft: #2E2310;
   --teal-text: #5CC6D3;
   --teal-soft: #10292D;
   --red-text: #FF8A80;
@@ -359,7 +359,7 @@ button { font: inherit; }
   /* soft glows in the corners so the top doesnt look flat */
   background:
     radial-gradient(600px 300px at 90% 0%, var(--blue-soft), transparent 70%),
-    radial-gradient(400px 260px at 0% 100%, var(--violet-soft), transparent 70%);
+    radial-gradient(400px 260px at 0% 100%, var(--teal-soft), transparent 70%);
 }
 
 .hero-inner {
@@ -375,8 +375,8 @@ button { font: inherit; }
   margin-bottom: 18px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: var(--violet-soft);
-  color: var(--violet-ink);
+  background: var(--blue-soft);
+  color: var(--blue-text);
   font-size: 13px;
   font-weight: 600;
 }
@@ -413,7 +413,7 @@ button { font: inherit; }
 .hero-points li { display: flex; align-items: center; gap: 6px; }
 .hero-points .icon { width: 18px; height: 18px; color: var(--teal-text); }
 
-/* the hero picture: blue-violet panel (same colours as our app icon) with the printed pack + a phone on it */
+/* the hero picture: blue-to-teal panel with the printed pack + a phone on it */
 .hero-visual {
   position: relative;
   width: 100%;
@@ -421,7 +421,7 @@ button { font: inherit; }
   margin: 0 auto;
   padding: 28px 24px 40px;
   border-radius: 24px;
-  background: linear-gradient(135deg, #877EEF 0%, #2D6FE3 55%, #0F7383 100%);
+  background: linear-gradient(135deg, #2D6FE3 0%, #2559C4 45%, #0F7383 100%);
   box-shadow: var(--shadow-lg);
   overflow: hidden;
 }
@@ -496,8 +496,8 @@ button { font: inherit; }
 }
 .note-key     { background: var(--blue-soft);   border-color: var(--blue); }
 .note-key .note-label { color: var(--blue-text); }
-.note-formula { background: var(--violet-soft); border-color: var(--violet); }
-.note-formula .note-label { color: var(--violet-ink); }
+.note-formula { background: var(--amber-soft);  border-color: var(--amber); }
+.note-formula .note-label { color: var(--amber-ink); }
 .note-mistake { background: var(--red-soft);    border-color: var(--red); }
 .note-mistake .note-label { color: var(--red-text); }
 .note-check   { background: var(--teal-soft);   border-color: var(--teal); }
@@ -730,12 +730,12 @@ mark { background: var(--mark-bg); color: inherit; border-radius: 3px; padding: 
 .plan-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 
 .plan-featured { border: 2px solid var(--blue); background: var(--surface); box-shadow: var(--shadow); }
-/* violet "Most popular" pill in the corner of the monthly card */
+/* blue "Most popular" pill in the corner of the monthly card */
 .plan-tag {
   padding: 3px 10px;
   border-radius: 999px;
-  background: var(--violet-soft);
-  color: var(--violet-ink);
+  background: var(--blue-soft);
+  color: var(--blue-text);
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
@@ -743,7 +743,7 @@ mark { background: var(--mark-bg); color: inherit; border-radius: 3px; padding: 
 
 .plan-price { margin-bottom: 4px; color: var(--ink-muted); }
 .plan-price strong { font-family: var(--font-head); font-size: 34px; color: var(--ink); }
-.plan-note { font-size: 14px; color: var(--violet-ink); font-weight: 600; }
+.plan-note { font-size: 14px; color: var(--teal-text); font-weight: 600; }
 
 .tick-list { list-style: none; margin: 8px 0 24px; padding: 0; display: grid; gap: 10px; }
 .tick-list li { display: flex; gap: 10px; font-size: 15px; }

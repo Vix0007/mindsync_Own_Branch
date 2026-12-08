@@ -52,7 +52,7 @@ $monthly = find_pack(MONTHLY_PLAN_ID);
 
       <!--
         the picture on the right is just html/css (no image file):
-        a blue/violet panel with the printed pocket pack and a phone showing the same note,
+        a blue-to-teal panel with the printed pocket pack and a phone showing the same note,
         like the hero in the SRS mockup
       -->
       <div class="hero-visual" aria-hidden="true">
