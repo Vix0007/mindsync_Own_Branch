@@ -41,11 +41,11 @@ Rule: say the cue line out loud *first*, then speak your explanation while they 
 
 **SAY:** "Now let's buy one. Pick any single pack and click **Add to cart**."
 
-**[SCREEN]** Click **Add to cart** on **one** Single Pack (any card). **Do not add a second one.**
+**[SCREEN]** Click **Add to cart** on **one** Single Pack (any card). **Do not add a second one.** A toast appears ("Added ...") and the badge on the cart icon turns to 1. The drawer does NOT open by itself.
 
-**SAY:** "The cart drawer slides in without leaving the page. See the badge count update and the pack listed at RM14.90."
+**SAY:** "See the confirmation and the badge count update. Now please open the **cart icon** at the top right."
 
-**[SCREEN]** Cart drawer opens. Point the cursor at the pack line and the **Subtotal**.
+**[SCREEN]** Click the **cart icon** (top right of the navbar). The drawer slides in. Point the cursor at the pack line (RM14.90 each) and the **Subtotal**.
 
 **SAY:** "The total is live. Press plus to make it two packs and it recalculates to RM29.80 immediately."
 
@@ -60,13 +60,13 @@ Rule: say the cue line out loud *first*, then speak your explanation while they 
 ## Quick checklist for the screen controller (send before the demo)
 
 1. Start on the homepage, cart **empty**, language **EN**, **Light** mode (Izzat may leave it otherwise, so just don't touch it).
-2. Order of clicks: Plans, hover the 3 cards, Packs, type `math`, Sciences, Form 4, Form 5, reset, Add to cart (1 Single Pack), **+**, **−**, stop with the drawer open.
+2. Order of clicks: Plans, hover the 3 cards, Packs, type `math`, Sciences, Form 4, Form 5, reset, Add to cart (1 Single Pack), **cart icon**, **+**, **−**, stop with the drawer open.
 3. Don't click Checkout. That is Bryan's cue.
 
 ## Backup lines (if something lags)
 
 - If search is slow: "The results load from the database in real time, give it a second."
-- If the pack grid is empty or `math` finds nothing: ask them to type **'bio'** or click a category chip instead.
+- If the pack grid is empty or `math` finds nothing on the live site: ask them to type **'bio'** or click a category chip instead.
 - If the local site is needed: "Switching to our local XAMPP backup, same site."
 
 ## Timing
@@ -75,4 +75,4 @@ About 210 words spoken, comfortably 1:30 at a calm pace. If you run long, drop t
 
 ## Rehearse before the day
 
-Run it once on the real site with the screen controller. Check that `math` actually returns packs, the Single Pack price shows RM14.90, and **+** shows RM29.80.
+Run it once on the real site with the screen controller. Tested locally on sample data: `math` returns 4 packs (Mathematics and Additional Mathematics, Form 4 and 5), and **+** shows RM29.80. Re-check on the real site, since its data comes from the database.
