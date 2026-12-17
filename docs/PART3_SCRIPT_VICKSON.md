@@ -11,7 +11,7 @@ Rule: say the cue line out loud *first*, then speak your explanation while they 
 
 **[SCREEN]** Click **Plans** in the navbar (or scroll to `#plans`). Stop when all 3 cards are visible.
 
-**SAY:** "We have three plans. First, the **Monthly Plan at RM29**, our most popular, which gives full access to every pack. Second, **Single Packs at RM14.90 each**, for students who only need one subject. Third, the **School and Tuition Bulk Plan at RM22 per student**, built for schools and tuition centres."
+**SAY:** "We have three plans. First, the **Monthly Plan at RM29**, our most popular: one printed pocket pack every month, plus full web app access, with delivery included. Second, **Single Packs at RM14.90 each**, for students who only need one subject. Third, the **School and Tuition Bulk Plan at RM22 per student**, built for schools and tuition centres."
 
 **[SCREEN]** Hover the mouse over each card as you name it (Monthly, then Single, then Bulk).
 
