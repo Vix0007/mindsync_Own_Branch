@@ -1,12 +1,12 @@
 # Part 3: Pricing, Search & Cart (Vickson), 1:30 (3:00 to 4:30)
 
-**SAY** = you speak. **[SCREEN]** = what the screen controller clicks. Say the cue first, they click while you explain.
+**SAY** = you speak. **[SCREEN]** = what Wan (screen controller) clicks. Say the cue first, they click while you explain.
 
 ---
 
 ## 0:00 to 0:25: Plans
 
-**SAY:** "Thanks Izzat. Screen controller, please click **Plans**. We have three plans: **Monthly at RM29**, with one printed pack every month plus web access. **Single Packs at RM14.90** each. And the **School and Tuition plan at RM22 per student**."
+**SAY:** "Thanks Izzat. Wan, please click **Plans**. We have three plans: **Monthly at RM29**, with one printed pack every month plus web access. **Single Packs at RM14.90** each. And the **School and Tuition plan at RM22 per student**."
 
 **[SCREEN]** Click **Plans** in the navbar. Move the mouse over each card as you name it.
 
@@ -33,4 +33,4 @@
 - Site down: switch to the local XAMPP backup.
 
 ## Timing
-About 110 spoken words, plus the click pauses. That fits 1:30 even at a relaxed pace. Rehearse once with the screen controller.
+About 110 spoken words, plus the click pauses. That fits 1:30 even at a relaxed pace. rehearse once with Wan.
