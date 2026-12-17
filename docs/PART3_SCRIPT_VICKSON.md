@@ -33,4 +33,4 @@
 - Site down: switch to the local XAMPP backup.
 
 ## Timing
-About 110 spoken words, plus the click pauses. That fits 1:30 even at a relaxed pace. rehearse once with Wan.
+About 110 spoken words, plus the click pauses. That fits 1:30 even at a relaxed pace. Rehearse once with Wan.
